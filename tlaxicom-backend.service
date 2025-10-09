@@ -1,0 +1,15 @@
+[Unit]
+Description=TLAXICOM Speedtest Backend
+After=network.target
+
+[Service]
+User=speedtest
+Group=www-data
+WorkingDirectory=/var/www/tlaxicom
+Environment="PATH=/var/www/tlaxicom/venv/bin:/usr/bin:/bin"
+ExecStart=/var/www/tlaxicom/venv/bin/python /var/www/tlaxicom/backend.py
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
